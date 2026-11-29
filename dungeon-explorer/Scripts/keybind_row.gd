@@ -1,6 +1,7 @@
 extends HBoxContainer
 
 @onready var keybind_label: Label = $KeybindLabel
+@onready var optional_label: Label = $OptionalLabel
 @onready var keybind_button: Button = $KeybindButton
 
 var action_name: String
@@ -8,9 +9,11 @@ var action_name: String
 func _ready() -> void:
 	set_process_unhandled_input(false)
 
-func setup(p_action_name: String, display_name: String) -> void:
+func setup(p_action_name: String, display_name) -> void:
 	action_name = p_action_name
-	keybind_label.text = display_name
+	if display_name.size() == 2:
+		optional_label.text = display_name[1]
+	keybind_label.text = display_name[0]
 	_update_key_text()
 
 func _update_key_text() -> void:

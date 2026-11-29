@@ -3,11 +3,11 @@ extends Node
 const SAVE_PATH := "user://settings.cfg"
 
 const REMAPPABLE_ACTIONS: Dictionary = {
-	"attack": "Attack/Take Item/Save Minion/Play Again",
-	"defend": "Defend/Take Gold/Main Menu",
-	"door_left" : "Go To Left Door",
-	"door_front": "Go To Front Door",
-	"door_right": "Go To Right Door"
+	"attack": ["Left action", "(attack / take item / save minion)"],
+	"defend": ["Right action", "(defend / take gold)"],
+	"door_left" : ["Go to left door"],
+	"door_front": ["Go To front door"],
+	"door_right": ["Go To right door"]
 }
 
 var config := ConfigFile.new()
