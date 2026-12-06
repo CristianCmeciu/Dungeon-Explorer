@@ -2,7 +2,8 @@
 
 [ext_resource type="Script" uid="uid://b7u561dqvfaln" path="res://Scripts/main_menu.gd" id="1_1ehe0"]
 [ext_resource type="Texture2D" uid="uid://tmn74cf21w1q" path="res://Assets/butonel.png" id="2_1ehe0"]
-[ext_resource type="Texture2D" uid="uid://cdc1upaiwbm33" path="res://Assets/full_cover_mare.png" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://bdky3u52t40ut" path="res://Assets/bg_mainmenu_1.1.png" id="2_ce3w2"]
+[ext_resource type="Texture2D" uid="uid://crkro58lvmlci" path="res://Assets/minion_color_1.png" id="4_ce3w2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yhxw7"]
 texture = ExtResource("2_1ehe0")
@@ -19,7 +20,6 @@ modulate_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
 script = ExtResource("1_1ehe0")
 
 [node name="FullCoverMare" type="Sprite2D" parent="." unique_id=577731269]
-scale = Vector2(3.0476189, 2.1599998)
 texture = ExtResource("2_ce3w2")
 centered = false
 
@@ -34,10 +34,10 @@ text = "Down the Magic Dungeon"
 [node name="PlayButton" type="Button" parent="." unique_id=529115042]
 custom_minimum_size = Vector2(502, 102)
 custom_maximum_size = Vector2(502, 102)
-offset_left = 189.0
-offset_top = 325.0
-offset_right = 691.0
-offset_bottom = 427.0
+offset_left = 190.0
+offset_top = 382.0
+offset_right = 692.0
+offset_bottom = 484.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_yhxw7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_trj04")
 theme_override_styles/hover = SubResource("StyleBoxTexture_16hvj")
@@ -45,21 +45,21 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_16hvj")
 [node name="Label" type="Label" parent="PlayButton" unique_id=1686034209]
 texture_filter = 1
 custom_minimum_size = Vector2(502, 102)
-custom_maximum_size = Vector2(502, 102)
+custom_maximum_size = Vector2(502, 204)
 layout_mode = 0
 offset_right = 502.0
 offset_bottom = 102.0
 theme_override_font_sizes/font_size = 90
 text = "PLAY!"
 horizontal_alignment = 1
-vertical_alignment = 1
+vertical_alignment = 2
 autowrap_trim_flags = 0
 
 [node name="Settings" type="Button" parent="." unique_id=1095894891]
-offset_left = 189.0
-offset_top = 515.0
-offset_right = 691.0
-offset_bottom = 617.0
+offset_left = 190.0
+offset_top = 572.0
+offset_right = 692.0
+offset_bottom = 674.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_yhxw7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_trj04")
 theme_override_styles/hover = SubResource("StyleBoxTexture_16hvj")
@@ -77,10 +77,11 @@ vertical_alignment = 1
 autowrap_trim_flags = 0
 
 [node name="Compendium" type="Button" parent="." unique_id=1820453928]
-offset_left = 189.0
-offset_top = 715.0
-offset_right = 691.0
-offset_bottom = 817.0
+visible = false
+offset_left = 190.0
+offset_top = 772.0
+offset_right = 692.0
+offset_bottom = 874.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_yhxw7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_trj04")
 theme_override_styles/hover = SubResource("StyleBoxTexture_16hvj")
@@ -98,6 +99,7 @@ vertical_alignment = 1
 autowrap_trim_flags = 0
 
 [node name="Label" type="Label" parent="." unique_id=1021899516]
+visible = false
 custom_minimum_size = Vector2(436, 91)
 custom_maximum_size = Vector2(436, 91)
 offset_left = 1484.0
@@ -111,6 +113,11 @@ vertical_alignment = 2
 autowrap_mode = 3
 visible_characters = 40
 visible_ratio = 0.92
+
+[node name="MinionColor1" type="Sprite2D" parent="." unique_id=172322122]
+position = Vector2(616, 333.00003)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("4_ce3w2")
 
 [connection signal="pressed" from="PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]

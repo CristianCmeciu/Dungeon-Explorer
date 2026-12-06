@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://4b3dfvgrv7yb"]
 
-[ext_resource type="Texture2D" uid="uid://cdc1upaiwbm33" path="res://Assets/full_cover_mare.png" id="1_4geyq"]
 [ext_resource type="Script" uid="uid://laosj8jh767j" path="res://Scripts/settings.gd" id="1_lhmql"]
+[ext_resource type="Texture2D" uid="uid://bdky3u52t40ut" path="res://Assets/bg_mainmenu_1.1.png" id="2_aaqfp"]
 [ext_resource type="Texture2D" uid="uid://tmn74cf21w1q" path="res://Assets/butonel.png" id="2_i44u3"]
 [ext_resource type="Texture2D" uid="uid://ba0hc5slbiwao" path="res://Assets/dreptunghi_cc.png" id="4_aaqfp"]
+[ext_resource type="Texture2D" uid="uid://crkro58lvmlci" path="res://Assets/minion_color_1.png" id="5_j2dne"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lhmql"]
 texture = ExtResource("2_i44u3")
@@ -32,8 +33,7 @@ bg_color = Color(0.6666667, 0.64705884, 0.6627451, 1)
 script = ExtResource("1_lhmql")
 
 [node name="FullCoverMare" type="Sprite2D" parent="." unique_id=65602931]
-scale = Vector2(3.0476189, 2.1599998)
-texture = ExtResource("1_4geyq")
+texture = ExtResource("2_aaqfp")
 centered = false
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=814402359]
@@ -181,5 +181,10 @@ horizontal_alignment = 1
 custom_minimum_size = Vector2(1210, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
+
+[node name="MinionColor1" type="Sprite2D" parent="." unique_id=942077189]
+position = Vector2(1149, 908)
+scale = Vector2(1.6, 1.6)
+texture = ExtResource("5_j2dne")
 
 [connection signal="pressed" from="MainMenuButton" to="." method="_on_close_button_pressed"]

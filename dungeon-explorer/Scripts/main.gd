@@ -75,7 +75,7 @@ func _ready():
 func _on_config_applied(new_config: Config) -> void:
 	rooms_in_total = new_config.rooms
 	total_time_allowed = new_config.total_time
-	start_game()
+	start_game(rng.seed)
 
 func start_game(seedNumber = null):
 	rng = RandomNumberGenerator.new()
