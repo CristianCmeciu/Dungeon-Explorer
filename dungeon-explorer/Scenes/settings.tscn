@@ -73,46 +73,36 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_trim_flags = 0
 
-[node name="SoundLabel" type="Label" parent="." unique_id=1610371887]
-offset_left = 77.0
+[node name="SettingsContainer" type="VBoxContainer" parent="." unique_id=1030735171]
+material = SubResource("CanvasItemMaterial_fkh1a")
+offset_left = 200.0
 offset_top = 170.0
-offset_right = 496.0
-offset_bottom = 273.0
+offset_right = 1720.0
+offset_bottom = 904.0
+theme_override_constants/separation = 75
+
+[node name="SoundsContainer" type="HBoxContainer" parent="SettingsContainer" unique_id=1859351202]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="SoundLabel" type="Label" parent="SettingsContainer/SoundsContainer" unique_id=1610371887]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 43
 text = "SOUNDS"
 horizontal_alignment = 1
 
-[node name="ControlLabel" type="Label" parent="." unique_id=1575639224]
-offset_left = 214.0
-offset_top = 326.0
-offset_right = 397.0
-offset_bottom = 376.0
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 43
-text = "CONTROLS"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SettingsContainer" type="VBoxContainer" parent="." unique_id=1030735171]
-material = SubResource("CanvasItemMaterial_fkh1a")
-offset_left = 600.0
-offset_top = 170.0
-offset_right = 1810.0
-offset_bottom = 904.0
-theme_override_constants/separation = 25
-
-[node name="VBoxContainer" type="VBoxContainer" parent="SettingsContainer" unique_id=1330185282]
+[node name="VBoxContainer" type="VBoxContainer" parent="SettingsContainer/SoundsContainer" unique_id=1835104698]
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 20
 
-[node name="VolumeMasterContainer" type="HBoxContainer" parent="SettingsContainer/VBoxContainer" unique_id=1046747970]
+[node name="VolumeMasterContainer" type="HBoxContainer" parent="SettingsContainer/SoundsContainer/VBoxContainer" unique_id=2069439305]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="MasterLabel" type="Label" parent="SettingsContainer/VBoxContainer/VolumeMasterContainer" unique_id=2049291153]
+[node name="MasterLabel" type="Label" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeMasterContainer" unique_id=1661384032]
 custom_minimum_size = Vector2(202, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -122,7 +112,7 @@ text = "Master Volume:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MasterSlider" type="HSlider" parent="SettingsContainer/VBoxContainer/VolumeMasterContainer" unique_id=1218014222]
+[node name="MasterSlider" type="HSlider" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeMasterContainer" unique_id=1767967583]
 custom_minimum_size = Vector2(1000, 36)
 layout_mode = 2
 theme_override_icons/grabber = ExtResource("4_aaqfp")
@@ -130,11 +120,11 @@ theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_j2dne"
 theme_override_styles/slider = SubResource("StyleBoxFlat_j2dne")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_6kysc")
 
-[node name="VolumeMusicContainer" type="HBoxContainer" parent="SettingsContainer/VBoxContainer" unique_id=1749613114]
+[node name="VolumeMusicContainer" type="HBoxContainer" parent="SettingsContainer/SoundsContainer/VBoxContainer" unique_id=61865460]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="MusicLabel" type="Label" parent="SettingsContainer/VBoxContainer/VolumeMusicContainer" unique_id=1931059301]
+[node name="MusicLabel" type="Label" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeMusicContainer" unique_id=1838708394]
 custom_minimum_size = Vector2(202, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -144,7 +134,7 @@ text = "Music:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="MusicSlider" type="HSlider" parent="SettingsContainer/VBoxContainer/VolumeMusicContainer" unique_id=1288548597]
+[node name="MusicSlider" type="HSlider" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeMusicContainer" unique_id=1458411355]
 custom_minimum_size = Vector2(1000, 36)
 layout_mode = 2
 theme_override_icons/grabber = ExtResource("4_aaqfp")
@@ -152,11 +142,11 @@ theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_j2dne"
 theme_override_styles/slider = SubResource("StyleBoxFlat_j2dne")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_6kysc")
 
-[node name="VolumeSFXContainer" type="HBoxContainer" parent="SettingsContainer/VBoxContainer" unique_id=1355012600]
+[node name="VolumeSFXContainer" type="HBoxContainer" parent="SettingsContainer/SoundsContainer/VBoxContainer" unique_id=1338354549]
 layout_mode = 2
 theme_override_constants/separation = 8
 
-[node name="SFXLabel" type="Label" parent="SettingsContainer/VBoxContainer/VolumeSFXContainer" unique_id=463650598]
+[node name="SFXLabel" type="Label" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeSFXContainer" unique_id=1204548672]
 custom_minimum_size = Vector2(202, 36)
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
@@ -166,7 +156,7 @@ text = "Sound Effects:"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SFXSlider" type="HSlider" parent="SettingsContainer/VBoxContainer/VolumeSFXContainer" unique_id=1029355507]
+[node name="SFXSlider" type="HSlider" parent="SettingsContainer/SoundsContainer/VBoxContainer/VolumeSFXContainer" unique_id=1919118446]
 custom_minimum_size = Vector2(1000, 36)
 layout_mode = 2
 theme_override_icons/grabber = ExtResource("4_aaqfp")
@@ -174,7 +164,21 @@ theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_j2dne"
 theme_override_styles/slider = SubResource("StyleBoxFlat_j2dne")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_6kysc")
 
-[node name="KeybindsContainer" type="VBoxContainer" parent="SettingsContainer" unique_id=776494358]
+[node name="ControlsContainer" type="HBoxContainer" parent="SettingsContainer" unique_id=402757016]
+layout_mode = 2
+theme_override_constants/separation = 100
+
+[node name="ControlLabel" type="Label" parent="SettingsContainer/ControlsContainer" unique_id=1575639224]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 43
+text = "CONTROLS"
+horizontal_alignment = 1
+
+[node name="KeybindsContainer" type="VBoxContainer" parent="SettingsContainer/ControlsContainer" unique_id=170509650]
+custom_minimum_size = Vector2(1210, 0)
 layout_mode = 2
 theme_override_constants/separation = 10
 

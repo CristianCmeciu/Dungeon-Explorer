@@ -2,10 +2,10 @@ extends Node2D
 
 const KEYBIND_ROW_SCENE: PackedScene = preload("res://Scenes/keybind_row.tscn")
 
-@onready var master_slider: HSlider = $SettingsContainer/VBoxContainer/VolumeMasterContainer/MasterSlider
-@onready var music_slider: HSlider = $SettingsContainer/VBoxContainer/VolumeMusicContainer/MusicSlider
-@onready var sfx_slider: HSlider = $SettingsContainer/VBoxContainer/VolumeSFXContainer/SFXSlider
-@onready var controls_container: VBoxContainer = $SettingsContainer/KeybindsContainer
+@onready var master_slider: HSlider = $SettingsContainer/SoundsContainer/VBoxContainer/VolumeMasterContainer/MasterSlider
+@onready var music_slider: HSlider = $SettingsContainer/SoundsContainer/VBoxContainer/VolumeMusicContainer/MusicSlider
+@onready var sfx_slider: HSlider = $SettingsContainer/SoundsContainer/VBoxContainer/VolumeSFXContainer/SFXSlider
+@onready var controls_container: VBoxContainer = $SettingsContainer/ControlsContainer/KeybindsContainer
 
 var _is_dragging_sfx: bool = false
 
