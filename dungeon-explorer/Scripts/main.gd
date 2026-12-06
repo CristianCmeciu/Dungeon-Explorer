@@ -14,7 +14,12 @@ enum GameOverType {
 	TRAP
 }
 
+const CONFIG_SCREEN_SCENE = preload("res://Scenes/config_screen.tscn")
+
 var gameover_timer: Timer 
+var rooms_in_total: int = 15
+var total_time_allowed: float = 20.0
+var config_screen: CanvasLayer
 
 @onready var game_timer = $GameTimer
 @onready var HUD = $HUD
@@ -61,9 +66,18 @@ func _ready():
 	gameover_timer.wait_time = 2.0
 	gameover_timer.one_shot = true
 	add_child(gameover_timer)
+	
+	#modificare stepi
+	config_screen = CONFIG_SCREEN_SCENE.instantiate()
+	add_child(config_screen)
+	config_screen.config_applied.connect(_on_config_applied)
 	start_game()
-
-
+	
+#cealalta modificare stepi
+func _on_config_applied(new_config: Config) -> void:
+	rooms_in_total = new_config.rooms
+	total_time_allowed = new_config.total_time
+	start_game()
 
 func start_game(seedNumber = null):
 	rng = RandomNumberGenerator.new()
@@ -103,7 +117,7 @@ func start_game(seedNumber = null):
 	is_game_over = false
 	rooms_cleared = 0
 	gameover_screen.hide()
-	game_timer.start(20.0)
+	game_timer.start(total_time_allowed)
 	player.initialize()
 	generate_next_room("nimic", thresholds)
 
@@ -114,7 +128,7 @@ func generate_next_room(next_event: String, threshold: PackedFloat32Array):
 	if current_room:
 		current_room.queue_free()
 		rooms_cleared += 1
-	if rooms_cleared >= 15:
+	if rooms_cleared >= rooms_in_total:
 		game_over(GameOverType.SUCCESS)
 		return
 		
@@ -229,7 +243,7 @@ func updateLabel():
 func _process(_delta):
 	
 	if not is_game_over:
-		time_left.size.x = (time_left.custom_maximum_size.x / 20) * game_timer.time_left
+		time_left.size.x = (time_left.custom_maximum_size.x / total_time_allowed) * game_timer.time_left
 	else:
 		if gameover_timer.is_stopped():
 			if Input.is_action_just_pressed("attack"):
@@ -282,7 +296,7 @@ func game_over(cond: GameOverType):
 		formula += player.armor.goldValue 
 	if player.weapon: 
 		formula += player.weapon.goldValue 
-	if rooms_cleared >=15:
+	if rooms_cleared >=rooms_in_total:
 		formula += 10 * timeleft
 	
 	formula += 50 * rooms_cleared 
