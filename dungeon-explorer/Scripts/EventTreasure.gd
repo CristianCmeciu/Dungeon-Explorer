@@ -46,15 +46,14 @@ func setup() -> void:
 	
 	if is_chest:
 		chest_ui = true
-		pass_btn.pressed.connect(_on_pass_pressed)
-		open_btn.pressed.connect(_on_open_pressed)
+
 		_show_chest_ui()
 	else:
-		pass_btn.pressed.connect(_on_take_gold_pressed)
-		open_btn.pressed.connect(_on_take_item_pressed)
 		_show_loot_ui()
 
 func _show_chest_ui() -> void:
+	pass_btn.pressed.connect(_on_pass_pressed)
+	open_btn.pressed.connect(_on_open_pressed)
 	chest_label.text = "You found a Treasure Chest!"
 	chest_texture.texture = load("res://Assets/chest_closed_1.1.png")
 	pass_btn.show()
@@ -62,8 +61,6 @@ func _show_chest_ui() -> void:
 
 func _show_loot_ui() -> void:
 	chest_ui = false
-	open_btn.pressed.disconnect(_on_open_pressed)
-	pass_btn.pressed.disconnect(_on_pass_pressed)
 	pass_btn.pressed.connect(_on_take_gold_pressed)
 	open_btn.pressed.connect(_on_take_item_pressed)
 	chest_texture.texture = load("res://Assets/chest_treasure_1.0.png")
@@ -126,13 +123,18 @@ func _process(_delta):
 
 func _on_open_pressed() -> void:
 	AudioManager.play_sound(AudioManager.SoundType.OPEN_CHEST)
+	open_btn.pressed.disconnect(_on_open_pressed)
+	pass_btn.pressed.disconnect(_on_pass_pressed)
 	_show_loot_ui()
 
 func _on_pass_pressed() -> void:
+	open_btn.pressed.disconnect(_on_open_pressed)
+	pass_btn.pressed.disconnect(_on_pass_pressed)
 	_finish_room()
 
 func _on_take_item_pressed() -> void:
-	
+	pass_btn.pressed.disconnect(_on_take_gold_pressed)
+	open_btn.pressed.disconnect(_on_take_item_pressed)
 	var base_pos := chest_label.global_position + Vector2(chest_label.size.x / 2.0, -20)
 	
 	if player:
@@ -182,8 +184,8 @@ func _on_take_item_pressed() -> void:
 	_finish_room()
 
 func _on_take_gold_pressed() -> void:
-	open_btn.disabled = true
-	
+	pass_btn.pressed.disconnect(_on_take_gold_pressed)
+	open_btn.pressed.disconnect(_on_take_item_pressed)
 	var base_pos := chest_label.global_position + Vector2(chest_label.size.x / 2.0, -20)
 	
 	if player and current_gold_value > 0:

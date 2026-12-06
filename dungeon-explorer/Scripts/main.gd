@@ -59,8 +59,6 @@ var time_icons = ["res://Assets/clepsidra3.png", "res://Assets/clepsidra2.png", 
 
 func _ready():
 	game_timer.timeout.connect(_on_timer_timeout)
-	play_again_btn.pressed.connect(_on_play_again_pressed)
-	#quit_btn.pressed.connect(_on_quit_pressed)
 	player.died.connect(game_over.bind(GameOverType.DIED))
 	gameover_timer = Timer.new()
 	gameover_timer.wait_time = 2.0

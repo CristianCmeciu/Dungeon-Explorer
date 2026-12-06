@@ -1,20 +1,44 @@
 [gd_scene format=3 uid="uid://dv8qgo2xx7omn"]
 
 [ext_resource type="Script" uid="uid://be8kx2abytqjm" path="res://Scripts/Setup/config_screen.gd" id="1_1y6tx"]
+[ext_resource type="Texture2D" uid="uid://ba0hc5slbiwao" path="res://Assets/dreptunghi_cc.png" id="2_c4n81"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_313dw"]
+load_path = "res://.godot/imported/dreptunghi_alb.png-229a3b6226f3943cd83fa1c1c0661014.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvqkf"]
+content_margin_top = 14.0
+bg_color = Color(0.33333334, 0.2627451, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kl2k"]
+bg_color = Color(0.6666667, 0.64705884, 0.6627451, 1)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_c4n81"]
+load_path = "res://.godot/imported/dreptunghi_alb.png-229a3b6226f3943cd83fa1c1c0661014.ctex"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_313dw"]
+content_margin_top = 14.0
+bg_color = Color(0.33333334, 0.2627451, 0.30980393, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2upsl"]
+bg_color = Color(0.6666667, 0.64705884, 0.6627451, 1)
 
 [node name="ConfigScreen" type="CanvasLayer" unique_id=1775536659]
 layer = 10
 script = ExtResource("1_1y6tx")
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1996264396]
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 792.5
+offset_top = 435.0
+offset_right = 1127.5
+offset_bottom = 645.0
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1265435051]
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1219453727]
 layout_mode = 2
+alignment = 1
 
 [node name="Title" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1740643643]
 layout_mode = 2
@@ -23,6 +47,7 @@ horizontal_alignment = 1
 
 [node name="DiffRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=512186480]
 layout_mode = 2
+alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/DiffRow" unique_id=1361107386]
 layout_mode = 2
@@ -33,13 +58,21 @@ layout_mode = 2
 
 [node name="RoomsRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=936918834]
 layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/RoomsRow" unique_id=1103233708]
+custom_minimum_size = Vector2(65, 0)
 layout_mode = 2
-text = "Rooms"
+text = "Rooms:"
 
-[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/RoomsRow" unique_id=438742944]
+[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/RoomsRow" unique_id=2055388980]
+custom_minimum_size = Vector2(240, 36)
 layout_mode = 2
+theme_override_icons/grabber = ExtResource("2_c4n81")
+theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_313dw")
+theme_override_styles/slider = SubResource("StyleBoxFlat_wvqkf")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_4kl2k")
 
 [node name="AutoTimeCheck" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1728933262]
 layout_mode = 2
@@ -47,17 +80,25 @@ text = "Auto calculate time"
 
 [node name="TimeRow" type="HBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1065758649]
 layout_mode = 2
+theme_override_constants/separation = 15
+alignment = 1
 
 [node name="Label" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer/TimeRow" unique_id=191679136]
+custom_minimum_size = Vector2(65, 0)
 layout_mode = 2
-text = "Timer: "
+text = "Timer:"
 
-[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TimeRow" unique_id=387717098]
+[node name="HSlider" type="HSlider" parent="PanelContainer/MarginContainer/VBoxContainer/TimeRow" unique_id=1832685431]
+custom_minimum_size = Vector2(240, 36)
 layout_mode = 2
+theme_override_icons/grabber = ExtResource("2_c4n81")
+theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_c4n81")
+theme_override_styles/slider = SubResource("StyleBoxFlat_313dw")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_2upsl")
 
 [node name="ApplyBtn" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=799669202]
 layout_mode = 2
-text = "Aplly changes"
+text = "Apply changes"
 
-[node name="CheckBox" type="CheckBox" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=1236237481]
-layout_mode = 2
+[connection signal="drag_ended" from="PanelContainer/MarginContainer/VBoxContainer/RoomsRow/HSlider" to="." method="_on_rooms_drag_ended"]
+[connection signal="drag_ended" from="PanelContainer/MarginContainer/VBoxContainer/TimeRow/HSlider" to="." method="_on_time_drag_ended"]
