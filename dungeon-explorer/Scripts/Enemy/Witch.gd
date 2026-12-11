@@ -1,14 +1,9 @@
 extends Enemy
 class_name Witch
 
-func _ready():
-	statusEffectManager = StatusEffectManager.new()
-
 func throwPotion() -> StatusEffect:
-	if timeStunned >0:
-		timeStunned-=1
-		wasStunned = true
-		return
+	if consumeStun():
+		return null
 	var rand = randi_range(0,2)
 	match rand:
 		0:

@@ -3,14 +3,15 @@ extends StatusEffect
 
 var damage: int = 2
 var initialDamage: int
+
 func _init(initDamage:int = 0):
 	initialDamage = initDamage
-	name = "Poison"
+	effectName = "Poison"
 	duration = 2
 
-func onApply(target: Node):
-	target.takeTrueDamage(initialDamage)
+func onApply(target: Entity):
+	if initialDamage > 0:
+		target.takeTrueDamage(initialDamage)
 	
-func onTurnOrRoomEnd(target: Node):
-	duration -=1
+func onTurnOrRoomEnd(target: Entity):
 	target.takeTrueDamage(damage)

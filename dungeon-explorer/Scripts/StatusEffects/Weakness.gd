@@ -4,7 +4,7 @@ extends StatusEffect
 var damageReduced: int = 3
 
 func _init():
-	name = "Weakness"
+	effectName = "Weakness"
 	duration = 2
 
 func modifyDamage(damage: int) -> int:

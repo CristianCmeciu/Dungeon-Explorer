@@ -2,6 +2,7 @@ class_name Entity
 extends Node
 
 signal died
+
 var statusEffectManager: StatusEffectManager
 var hp: int
 var maxHp: int
@@ -17,11 +18,15 @@ func applyEffect(effect: StatusEffect):
 func onTurnEnd():
 	statusEffectManager.onTurnOrRoomEnd(self)
 	
+func takeDamage(damage: int):
+	return takeTrueDamage(damage)
+	
 func takeTrueDamage(damage: int) -> int:
-	hp-=damage
+	var actualDamage = max(0,damage)
+	hp-=actualDamage
 	if hp <= 0:
 		die()
-	return max(0,damage)
+	return actualDamage
 
 func die():
 	died.emit()

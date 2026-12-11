@@ -17,13 +17,17 @@ func applyStun(stunDuration: int):
 	if wasStunned:
 		wasStunned = false
 		return
-	else:
-		timeStunned = stunDuration
+	timeStunned = stunDuration
 	
+func consumeStun() -> bool:
+	if timeStunned<=0:
+		return false
+	timeStunned -= 1
+	wasStunned = true
+	return true	
+
 func attack() -> int:
-	if timeStunned >0:
-		timeStunned-=1
-		wasStunned = true
+	if consumeStun():
 		return 0
 	return damage
 	

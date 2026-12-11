@@ -37,10 +37,10 @@ func defend():
 	turnsDefending = 3
 
 func takeDamage(damage: int) -> int:
-	var damageTaken = damage
+	var damageTaken = max(0,damage)
 	#print("Should have taken: ",damageTaken," damage")
 	if isDefending:
-		damageTaken /= 2
+		damageTaken = int(damageTaken/2)
 		turnsDefending-= 1
 		if turnsDefending <= 0:
 			#print("No more defending")
@@ -49,11 +49,7 @@ func takeDamage(damage: int) -> int:
 		damageTaken -= armor.defense
 	if Equipments.Minion.PROTECTION in owned_minions:
 		damageTaken -=1
-	hp -= max(0,damageTaken)
-	#print("Player took damage for: ",max(0,damageTaken), ". Remaining HP: ",hp)
-	if hp <= 0:
-		die()
-	return max(0,damageTaken)
+	return takeTrueDamage(max(0,damageTaken))
 	
 func attack() -> int:
 	var val: int = 1
