@@ -14,10 +14,11 @@ func spawn_popup(msg: String, color: Color, pos: Vector2) -> Signal:
 	currentScene.add_child(popup)
 	return popup.setup(msg, color, pos)
 
-func initialize(label: Label, hpRect: ColorRect,scene: Node):
+
+func initialize(label: Label, hpRect: ColorRect, currScene: Node):
 	text = label
 	hpLeft = hpRect
-	currentScene = scene
+	currentScene = currScene
 
 func defended():
 	text.text = "You defend yourself! +1 DEF for 3 turns!"
