@@ -16,8 +16,8 @@ func startCombat(p: Player, e: Entity,label:Label,hpRect: ColorRect, enemyAttack
 	player = p
 	enemy = e
 	enemyFirst = enemyAttacksFirst
-	combatUI.new()
-	combatUI.initialize(label,hpRect)
+	combatUI = CombatUI.new()
+	combatUI.initialize(label,hpRect, get_tree().current_scene)
 	fight_begin = true
 	if enemyAttacksFirst:
 		enemyTurn()

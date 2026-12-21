@@ -5,17 +5,19 @@ var text: Label
 var hpLeft: ColorRect
 var dmgTookPosition = Vector2(450,120)
 var dmgGivenPosition = Vector2(980,90)
+var currentScene: Node
 
 const FLOATING_TEXT = preload("res://Scenes/FX.tscn")
 
 func spawn_popup(msg: String, color: Color, pos: Vector2) -> Signal:
 	var popup: FloatingText = FLOATING_TEXT.instantiate()
-	get_tree().current_scene.add_child(popup)
+	currentScene.add_child(popup)
 	return popup.setup(msg, color, pos)
 
-func initialize(label: Label, hpRect: ColorRect):
+func initialize(label: Label, hpRect: ColorRect, currScene: Node):
 	text = label
 	hpLeft = hpRect
+	currentScene = currScene
 
 func defended():
 	text.text = "You defend yourself! +1 DEF for 3 turns!"
