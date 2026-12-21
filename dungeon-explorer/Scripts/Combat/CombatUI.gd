@@ -14,6 +14,7 @@ func spawn_popup(msg: String, color: Color, pos: Vector2) -> Signal:
 	currentScene.add_child(popup)
 	return popup.setup(msg, color, pos)
 
+
 func initialize(label: Label, hpRect: ColorRect, currScene: Node):
 	text = label
 	hpLeft = hpRect
@@ -34,7 +35,7 @@ func playerWasAttacked(damage: int):
 	var damageText = "-" + str(damage) + " HP"
 	if damage <= 0:
 		damageText = "Blocked!"
-		spawn_popup(damageText,Color(1.0, 0.2, 0.2),dmgTookPosition)
+	spawn_popup(damageText,Color(1.0, 0.2, 0.2),dmgTookPosition)
 
 func enemyStunned():
 	spawn_popup("Stunned!",Color(0.7,0.7,0.7),dmgGivenPosition + Vector2(0,70))
@@ -54,5 +55,4 @@ func enemyAttackedPlayer(enemyName: String):
 func showPoisonDamage(damage: int, isPlayer: bool, offset: Vector2 = Vector2.ZERO):
 	var position = dmgTookPosition if isPlayer else dmgGivenPosition
 	var color = Color.GREEN if isPlayer else Color.RED
-
 	spawn_popup(str(damage) + " HP", color, position + offset)
