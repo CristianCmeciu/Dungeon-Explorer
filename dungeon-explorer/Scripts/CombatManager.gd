@@ -4,6 +4,7 @@ extends Node
 signal fightWon
 signal updateHP
 
+var test = 0
 var potion_blocked: bool = false
 var fight_begin: bool = false
 var player: Player
@@ -14,12 +15,12 @@ var combatUI: CombatUI
 
 func startCombat(p: Player, e: Entity,label:Label,hpRect: ColorRect, enemyAttacksFirst: bool = false):
 	player = p
-	player.blockedHit.connect(combatUI.witchPotionBlocked)
-	player.tookHit.connect(combatUI.witchPotionHit)
 	enemy = e
 	enemyFirst = enemyAttacksFirst
-	combatUI.new()
-	combatUI.initialize(label,hpRect)
+	combatUI = CombatUI.new()
+	combatUI.initialize(label,hpRect,get_tree().current_scene)
+	player.blockedHit.connect(combatUI.witchPotionBlocked)
+	player.tookHit.connect(combatUI.witchPotionHit)
 	fight_begin = true
 	if enemyAttacksFirst:
 		enemyTurn()
@@ -82,14 +83,14 @@ func enemyTurn():
 		var prevHP = player.hp
 		player.onTurnEnd()
 		var currentHP = player.hp
-		if(player.statusEffectManager.hasEffect("Poison") and currentHP != prevHP):
+		if(currentHP != prevHP):
 			combatUI.showPoisonDamage(currentHP-prevHP,true,Vector2(0,35))
 	else:
 		enemyFirst = false
 	var prevEnemyHP = enemy.hp
 	enemy.onTurnEnd()
 	var currentEnemyHP = enemy.hp
-	if(enemy.statusEffectManager.hasEffect("Poison") and currentEnemyHP != prevEnemyHP):
+	if(currentEnemyHP != prevEnemyHP):
 		combatUI.showPoisonDamage(currentEnemyHP-prevEnemyHP,false,Vector2(0,35))
 	if player.hp <= 0 or enemy.hp <= 0:
 		endCombat()

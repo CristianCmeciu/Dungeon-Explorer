@@ -5,17 +5,19 @@ var text: Label
 var hpLeft: ColorRect
 var dmgTookPosition = Vector2(450,120)
 var dmgGivenPosition = Vector2(980,90)
+var currentScene: Node
 
 const FLOATING_TEXT = preload("res://Scenes/FX.tscn")
 
 func spawn_popup(msg: String, color: Color, pos: Vector2) -> Signal:
 	var popup: FloatingText = FLOATING_TEXT.instantiate()
-	get_tree().current_scene.add_child(popup)
+	currentScene.add_child(popup)
 	return popup.setup(msg, color, pos)
 
-func initialize(label: Label, hpRect: ColorRect):
+func initialize(label: Label, hpRect: ColorRect,scene: Node):
 	text = label
 	hpLeft = hpRect
+	currentScene = scene
 
 func defended():
 	text.text = "You defend yourself! +1 DEF for 3 turns!"
@@ -32,7 +34,7 @@ func playerWasAttacked(damage: int):
 	var damageText = "-" + str(damage) + " HP"
 	if damage <= 0:
 		damageText = "Blocked!"
-		spawn_popup(damageText,Color(1.0, 0.2, 0.2),dmgTookPosition)
+	spawn_popup(damageText,Color(1.0, 0.2, 0.2),dmgTookPosition)
 
 func enemyStunned():
 	spawn_popup("Stunned!",Color(0.7,0.7,0.7),dmgGivenPosition + Vector2(0,70))
@@ -52,5 +54,4 @@ func enemyAttackedPlayer(enemyName: String):
 func showPoisonDamage(damage: int, isPlayer: bool, offset: Vector2 = Vector2.ZERO):
 	var position = dmgTookPosition if isPlayer else dmgGivenPosition
 	var color = Color.GREEN if isPlayer else Color.RED
-
 	spawn_popup(str(damage) + " HP", color, position + offset)
