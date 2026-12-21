@@ -14,6 +14,8 @@ var combatUI: CombatUI
 
 func startCombat(p: Player, e: Entity,label:Label,hpRect: ColorRect, enemyAttacksFirst: bool = false):
 	player = p
+	player.blockedHit.connect(combatUI.witchPotionBlocked)
+	player.tookHit.connect(combatUI.witchPotionHit)
 	enemy = e
 	enemyFirst = enemyAttacksFirst
 	combatUI.new()
@@ -32,14 +34,13 @@ func _process(_delta):
 
 func playerDefend():
 	combatUI.defended()
-	AudioManager.play_sound(AudioManager.SoundType.PLAYER_DEFEND)
 	player.defend()
 	enemyTurn()
 
 func playerAttack():
-	enemy.takeDamage(player.attack())
-	AudioManager.play_sound(AudioManager.SoundType.ATTACK_PLAYER)
-	combatUI.enemyWasAttacked(enemy.maxHp,enemy.hp,player.attack())
+	var dmg = player.attack()
+	enemy.takeDamage(dmg)
+	combatUI.enemyWasAttacked(enemy.maxHp,enemy.hp,dmg)
 	#print("Enemy got hit ",player.attack(),". Remaining hp: ",enemy.hp)
 	if enemy.hp <= 0:
 		endCombat()
@@ -61,25 +62,15 @@ func playerAttack():
 	
 func enemyTurn():
 	if enemy is Witch:
-		var effect = enemy.throwPotion()	
-		if Equipments.Minion.POTION in player.owned_minions and !potion_blocked:
-			AudioManager.play_sound(AudioManager.SoundType.MINION_PROTECT)
-			combatUI.witchPotionBlocked(effect)
-			potion_blocked = true
-		elif effect:
-			AudioManager.play_sound(AudioManager.SoundType.POTION_THROW)
+		var effect = enemy.throwPotion()
+		player.gotHitByPotion(effect)
+		if effect:
 			combatUI.witchPotionHit(effect)
-			player.applyEffect(effect)
 			if (effect.effectName=="Poison"):
 				combatUI.showPoisonDamage(effect.initialDamage, true)
 		else:
 			combatUI.witchStunned()
 	else:
-		match enemy:
-			Mimic:
-				AudioManager.play_sound(AudioManager.SoundType.MIMIC_ATTACK)
-			Skeleton:
-				AudioManager.play_sound(AudioManager.SoundType.SKELETON_ATTACK)
 		combatUI.enemyAttackedPlayer(enemy.name)
 		var damage = player.takeDamage(enemy.attack())
 		combatUI.playerWasAttacked(damage)
@@ -110,13 +101,7 @@ func endCombat():
 	if player.hp > 0:
 		#print("Player won")
 		player.addGold(enemy.goldValue)
-		match enemy:
-			Mimic:
-				AudioManager.play_sound(AudioManager.SoundType.MIMIC_DEATH)
-			Witch:
-				AudioManager.play_sound(AudioManager.SoundType.WITCH_DEATH)
-			Skeleton:
-				AudioManager.play_sound(AudioManager.SoundType.SKELETON_DEATH)
+				
 		fightWon.emit()
 	#else:
 		#print("Player not won")

@@ -2,12 +2,15 @@ extends Entity
 class_name Player
 
 signal player_healed
+signal tookHit(effect:StatusEffect)
+signal blockedHit(effect: StatusEffect)
 var armor: Armor
 var weapon: Weapon
 var gold: int	
 var isDefending: bool
 var turnsDefending: int
 var owned_minions: Array[Equipments.Minion]
+var potionBlocked: bool = false
 
 func initialize():
 	self.statusEffectManager = StatusEffectManager.new()
@@ -33,6 +36,7 @@ func get_default_weapon() -> Weapon:
 	return null
 
 func defend():
+	AudioManager.play_sound(AudioManager.SoundType.PLAYER_DEFEND)
 	isDefending = true
 	turnsDefending = 3
 
@@ -57,7 +61,16 @@ func attack() -> int:
 		val = weapon.damage
 	if Equipments.Minion.DAMAGE in owned_minions:
 		val +=2
+	AudioManager.play_sound(AudioManager.SoundType.ATTACK_PLAYER)
 	return statusEffectManager.modifyDamage(val)
+
+func gotHitByPotion(potion: StatusEffect):
+	if Equipments.Minion.POTION in owned_minions and !potionBlocked:
+		potionBlocked = true
+		AudioManager.play_sound(AudioManager.SoundType.MINION_PROTECT)
+		blockedHit.emit(potion)
+	elif potion:
+		applyEffect(potion)
 
 func equipArmor(newArmor: Armor):
 	armor = newArmor

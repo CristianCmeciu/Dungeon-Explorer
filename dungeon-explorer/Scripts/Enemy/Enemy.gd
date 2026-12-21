@@ -1,3 +1,4 @@
+@abstract
 class_name Enemy
 extends Entity
 
@@ -26,13 +27,10 @@ func consumeStun() -> bool:
 	wasStunned = true
 	return true	
 
-func attack() -> int:
-	if consumeStun():
-		return 0
-	return damage
-	
+@abstract
+func attack() -> int
+
 func takeDamage(damageTaken: int):
 	hp-=damageTaken
 	if hp <= 0:
 		die()
-	
